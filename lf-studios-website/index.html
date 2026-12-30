@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LF Studio's</title>
+<link rel="icon" href="discord-icon.png">
+<meta name="description" content="LF Studio's makes bus mods for OMSI 2. Follow development progress, browse the screenshot gallery and join the Discord community.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800;900&display=swap">
+<style>
+:root{--deep:#001e25;--tint:#00232b;--main:#006780;--btn:#000;--onbtn:#fff;--paper:#475254;--ink:#fff;--state:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;color-scheme:dark;background:var(--paper);color:var(--ink);font:17px/1.55 Overpass,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h2{font-size:clamp(32px,5vw,50px);font-weight:900;line-height:1.05;letter-spacing:-.02em}
+h3{font-size:23px;font-weight:800;line-height:1.2}
+a{color:inherit}
+svg{display:block}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+[hidden]{display:none!important}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:4px 22px 0;border:2px solid #ffffff59;border-radius:6px;background:var(--btn);color:var(--onbtn);font:800 17px/1.2 inherit;font-family:inherit;text-decoration:none;cursor:pointer}
+.btn:hover{background:#fff;color:#111}
+.note{font-size:15px;opacity:.8;margin-top:10px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- The bus drawing, reused in the hero, projects and gallery -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9b0"/><stop offset="1" stop-color="#f2a65e"/></linearGradient>
+<symbol id="wheel" viewBox="0 0 80 80"><circle cx="40" cy="40" r="39" fill="#17090e"/><circle cx="40" cy="40" r="23" fill="#b9aeb0"/><circle cx="40" cy="40" r="15" fill="#6d5f64"/><circle cx="40" cy="40" r="6" fill="#d8cfd0"/></symbol>
+<symbol id="bus" viewBox="0 0 760 350"><g transform="translate(760 0) scale(-1 1)">
+<ellipse cx="381" cy="338" rx="373" ry="10" fill="#12060b" opacity=".5"/>
+<path d="M330 112v-9q0-5 6-5h110q6 0 6 5v9z" fill="#3a2129"/>
+<path d="M20 134Q22 112 44 112H690Q714 112 722 134L738 204Q742 218 742 234V290Q742 306 726 306H36Q20 306 20 290Z" fill="var(--a,#c4162f)"/>
+<path d="M20 306V252Q150 244 240 112H350Q280 270 140 306Z" fill="var(--b,#ffd61f)"/>
+<path d="M24 262H742V290Q742 306 726 306H36Q20 306 20 290V262Z" fill="#000" opacity=".16"/>
+<path d="M28 121Q32 112 44 112H690Q706 112 716 121Z" fill="#fff" opacity=".45"/>
+<path d="M38 138H714L734 222Q737 234 737 246H690V224H38Z" fill="#241019"/>
+<path d="M48 146h102v70h-102zM156 146h102v70h-102zM263 146h102v70h-102zM371 146h102v70h-102zM478 146h102v70h-102zM696 146h14l18 84h-32z" fill="url(#glass)"/><path d="M66 216v-24q0-8 8-8h8q8 0 8 8v24zM107 216v-24q0-8 8-8h8q8 0 8 8v24zM174 216v-24q0-8 8-8h8q8 0 8 8v24zM215 216v-24q0-8 8-8h8q8 0 8 8v24zM281 216v-24q0-8 8-8h8q8 0 8 8v24zM322 216v-24q0-8 8-8h8q8 0 8 8v24zM389 216v-24q0-8 8-8h8q8 0 8 8v24zM430 216v-24q0-8 8-8h8q8 0 8 8v24zM497 216v-24q0-8 8-8h8q8 0 8 8v24zM537 216v-24q0-8 8-8h8q8 0 8 8v24z" fill="#4a2632"/>
+<path d="M592 142h98v156h-98z" fill="#160a10"/><path d="M598 148h40v144h-40zM644 148h40v144h-40z" fill="#f4b872"/><path d="M632 190v70M650 190v70" stroke="#ffd61f" stroke-width="5"/>
+<path d="M52 146h34l-26 70h-8zM514 146h34l-26 70h-30z" fill="#fff" opacity=".28"/>
+<path d="M714 128q28-2 31 16v38h-10v-34q-2-9-21-9z" fill="#160a10"/>
+<path d="M722 256h20v20h-15q-7-9-5-20z" fill="#fff3c4"/><path d="M20 232h9v36h-9z" fill="#ff5a4a"/>
+<path d="M112 306a52 52 0 0 1 104 0zM474 306a52 52 0 0 1 104 0z" fill="#12060b"/>
+<use href="#wheel" x="122" y="258" width="84" height="84"/><use href="#wheel" x="484" y="258" width="84" height="84"/></g>
+<g transform="translate(0 0)"><rect x="180" y="144" width="118" height="27" rx="3" fill="#160a10"/><text x="239" y="164" text-anchor="middle" font-family="Overpass,Arial,sans-serif" font-weight="800" font-size="18" fill="#ffd61f">LF Studio's</text></g></symbol>
+<symbol id="midi" viewBox="0 0 760 350"><g transform="translate(879 0) scale(-1 1)">
+<ellipse cx="488" cy="338" rx="266" ry="10" fill="#12060b" opacity=".5"/>
+<path d="M270 112v-12q0-6 7-6h260q7 0 7 6v12z" fill="#3a2129"/>
+<path d="M235 134Q237 112 259 112H690Q714 112 722 134L738 204Q742 218 742 234V290Q742 306 726 306H251Q235 306 235 290Z" fill="var(--a,#c4162f)"/>
+<path d="M235 306V252Q365 244 455 112H565Q495 270 355 306Z" fill="var(--b,#ffd61f)"/>
+<path d="M239 262H742V290Q742 306 726 306H251Q235 306 235 290V262Z" fill="#000" opacity=".16"/>
+<path d="M243 121Q247 112 259 112H690Q706 112 716 121Z" fill="#fff" opacity=".45"/>
+<path d="M253 138H714L734 222Q737 234 737 246H690V224H253Z" fill="#241019"/>
+<path d="M263 146h102v70h-102zM371 146h102v70h-102zM478 146h102v70h-102zM696 146h14l18 84h-32z" fill="url(#glass)"/><path d="M281 216v-24q0-8 8-8h8q8 0 8 8v24zM322 216v-24q0-8 8-8h8q8 0 8 8v24zM389 216v-24q0-8 8-8h8q8 0 8 8v24zM430 216v-24q0-8 8-8h8q8 0 8 8v24zM497 216v-24q0-8 8-8h8q8 0 8 8v24zM537 216v-24q0-8 8-8h8q8 0 8 8v24z" fill="#4a2632"/>
+<path d="M592 142h98v156h-98z" fill="#160a10"/><path d="M598 148h40v144h-40zM644 148h40v144h-40z" fill="#f4b872"/><path d="M632 190v70M650 190v70" stroke="#ffd61f" stroke-width="5"/>
+<path d="M267 146h34l-26 70h-8zM514 146h34l-26 70h-30z" fill="#fff" opacity=".28"/>
+<path d="M714 128q28-2 31 16v38h-10v-34q-2-9-21-9z" fill="#160a10"/>
+<path d="M722 256h20v20h-15q-7-9-5-20z" fill="#fff3c4"/><path d="M235 232h9v36h-9z" fill="#ff5a4a"/>
+<path d="M290 306a52 52 0 0 1 104 0zM474 306a52 52 0 0 1 104 0z" fill="#12060b"/>
+<use href="#wheel" x="300" y="258" width="84" height="84"/><use href="#wheel" x="484" y="258" width="84" height="84"/></g>
+<g transform="translate(119 0)"><rect x="180" y="144" width="118" height="27" rx="3" fill="#160a10"/><text x="239" y="164" text-anchor="middle" font-family="Overpass,Arial,sans-serif" font-weight="800" font-size="18" fill="#ffd61f">LF Studio's</text></g></symbol>
+</defs></svg>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff}
+.top .in{display:flex;align-items:center;gap:8px 24px;padding:0 max(5vw,16px);max-width:none;min-height:64px}
+.logo{font-weight:900;font-size:23px;text-decoration:none;margin-right:auto;white-space:nowrap;padding-top:4px}
+.top nav{display:flex;gap:4px}
+.top nav a{display:flex;white-space:nowrap;align-items:center;min-height:44px;padding:4px 12px 0;text-decoration:none;font-weight:600;border-radius:6px}
+.top nav a:hover{background:var(--btn);color:var(--onbtn)}
+@media(max-width:640px){.top .in{flex-wrap:wrap;padding-top:8px;gap:0}.logo{width:100%}.top nav{width:100%;margin:0 -8px;justify-content:space-between}.top nav a{padding:4px 7px 0;font-size:15px}html{scroll-padding-top:104px}}
+.hero{position:relative;height:min(780px,calc(100svh - 64px));min-height:560px;overflow:hidden;background:var(--tint);color:#fff}
+#photos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}
+#photos img.on{opacity:1}
+#photos::after{content:"";position:absolute;inset:0;background:linear-gradient(color-mix(in srgb,var(--tint) 84%,transparent),color-mix(in srgb,var(--tint) 42%,transparent) 55%,color-mix(in srgb,var(--tint) 20%,transparent))}
+#pause{background:var(--deep);color:#fff;font-size:15px;font-weight:600;min-height:44px;padding-inline:16px;position:absolute;right:max(5vw,16px);bottom:20px}
+@media(max-width:640px){.hero{height:min(780px,calc(100svh - 92px))}}
+.scene{position:absolute;inset:0;width:100%;height:100%}
+.hero .words{position:relative;text-align:center;padding:clamp(36px,7vh,76px) 16px 0}
+.hero h1{font-size:clamp(58px,12vw,132px);font-weight:900;line-height:.95;letter-spacing:-.04em}
+.hero p{font-size:clamp(18px,2.4vw,23px);font-weight:600;margin:10px 0 20px}
+</style>
+<header class="top"><div class="in"><a class="logo" href="#home">LF Studio's</a>
+<nav aria-label="Main"><a href="#projects">Projects</a><a href="#gallery">Gallery</a><a href="#rights">Usage rights</a><a href="#community">Community</a></nav></div></header>
+
+<main id="site">
+<section class="hero" id="home">
+<svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a1433"/><stop offset=".55" stop-color="#b8324a"/><stop offset="1" stop-color="#ff9a5c"/></linearGradient>
+<linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a2836"/><stop offset="1" stop-color="#260c15"/></linearGradient>
+<linearGradient id="beam" x1="1" x2="0"><stop offset="0" stop-color="#fff0b8" stop-opacity=".75"/><stop offset="1" stop-color="#fff0b8" stop-opacity="0"/></linearGradient></defs>
+<rect width="1600" height="900" fill="url(#sky)"/>
+<circle cx="1130" cy="560" r="120" fill="#ffd08a"/>
+<path d="M0 300q160-40 330-8t300-6q-140 34-300 32T0 330zM980 250q180-34 340-6t280-10v26q-160 26-300 14t-320-24z" fill="#ff9a7a" opacity=".3"/>
+<path d="M0 760V560h90v-50h70v50h80v-90h110v70h100v-40l50-36 50 36v60h110v-90h90v60h120v-34h90v64h110v-80h120v50h90v-90h100v60h120v-40h100v270z" fill="#a02f49"/>
+<path d="M0 780V500l70-54 70 54v-30h22v46l66-50 74 56v258zM1290 780V520l76-58 76 58v-36h22v52l68-52 68 52v244z" fill="#5f1a30"/>
+<g fill="#ffcf7a"><path d="M40 540h30v44H40zM92 540h30v44H92zM40 640h82v70H40zM196 560h30v44h-30zM250 560h30v44h-30zM196 650h84v64h-84zM1336 556h30v44h-30zM1390 556h30v44h-30zM1336 650h84v64h-84zM1500 570h30v44h-30zM1552 570h30v44h-30z"/></g>
+<path d="M55 540v44M107 540v44M211 560v44M265 560v44M1351 556v44M1405 556v44M1515 570v44" stroke="#5f1a30" stroke-width="4"/>
+<path d="M0 760H1600V900H0z" fill="url(#road)"/><path d="M0 752H1600V768H0z" fill="#8d4a55"/>
+<path d="M0 868h140l-14 12H0zM240 868h170l-10 12H230zM510 868h170l-6 12H504zM780 868h170v12H780zM1050 868h170l8 12h-172zM1320 868h170l12 12h-174z" fill="#ffe4cf" opacity=".6"/>
+<path d="M405 696L0 640V850L405 726z" fill="url(#beam)"/>
+<use href="#bus" x="370" y="416" width="860" height="396"/>
+<g stroke="#2a0b17" fill="none"><path d="M330 770V390q0-34 34-34h44" stroke-width="10"/><path d="M1240 770V480" stroke-width="8"/></g><path d="M396 350h56l-6 16h-50z" fill="#ffe9a8"/>
+<path d="M1208 440h64v62h-64z" fill="#c4162f"/><path d="M1214 446h52v50h-52z" fill="#fff"/><path d="M1224 456h32v22h-32zM1228 480h7v7h-7zM1245 480h7v7h-7z" fill="#c4162f"/>
+</svg>
+<div id="photos" hidden></div>
+<div class="words"><h1>LF Studio's</h1><p>Mods for OMSI</p><a class="btn" href="#projects">See the projects</a></div>
+<button class="btn" id="pause" hidden>Pause photos</button>
+</section>
+
+<style>
+#list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:36px 24px;margin-top:32px}
+#list h3 a{text-decoration:none}#list h3 a:hover{text-decoration:underline}#list article .btn{margin-top:auto}
+#list .pic{display:block}
+#list article{display:flex;flex-direction:column;gap:10px;align-items:start;max-width:600px}
+#list .pic img{display:block;width:100%;aspect-ratio:2.4;object-fit:cover}
+#list .pic{width:100%;border-radius:8px;overflow:hidden;margin-bottom:6px}
+.state{font-weight:800;color:var(--state)}
+</style>
+<section class="band" id="projects"><div class="in">
+<h2>Projects</h2>
+<div id="list"></div>
+</div></section>
+
+<style>
+#gallery{background:var(--main);color:#fff;padding-inline:0}
+#gallery .bar{display:flex;align-items:end;justify-content:space-between;gap:16px;padding-inline:max(5vw,16px)}
+.arrows{display:flex;gap:8px}.arrows button{width:48px;height:48px;padding:0;justify-content:center}
+#reel{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:28px max(5vw,16px) 12px;scroll-padding-inline:max(5vw,16px)}
+#reel figure{flex:0 0 min(84vw,760px);margin:0;scroll-snap-align:start}
+#reel img{display:block;width:100%;aspect-ratio:16/9;border-radius:8px;background:var(--deep)}
+#reel svg{border-radius:8px;width:100%;height:auto}
+figcaption{margin-top:10px;font-weight:600}
+</style>
+<section class="band" id="gallery">
+<div class="in bar"><div><h2>Gallery</h2></div>
+<div class="arrows"><button class="btn" id="prev" aria-label="Previous picture"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="3"><path d="M14 3L6 11l8 8"/></svg></button><button class="btn" id="next" aria-label="Next picture"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="3"><path d="M8 3l8 8-8 8"/></svg></button></div></div>
+<div id="reel" tabindex="0" role="region" aria-label="Screenshot gallery"></div>
+</section>
+
+<style>
+#rights .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:36px 56px}
+#rights .intro{grid-column:1/-1}
+#rights ul{list-style:none;margin:16px 0 0;padding:0}
+#rights li{padding:14px 0;border-top:2px solid color-mix(in srgb,var(--ink) 18%,var(--paper));max-width:62ch}
+</style>
+<section class="band" id="rights"><div class="in">
+<div class="intro"><h2>Usage rights</h2></div>
+<div><h3>You can</h3><ul><li>Use LF Studio's mods in your own copy of OMSI.</li><li>Share screenshots, videos and streams that feature them. Credit is appreciated.</li><li>Make repaints and release them publicly.</li><li>Include a mod in a virtual company pack.</li></ul></div>
+<div><h3>Ask first</h3><ul><li>Releasing an edited version of a mod.</li><li>Using models, textures, sounds or scripts in another project.</li></ul></div>
+<div><h3>Please don't</h3><ul><li>Re-upload the original files, except in a virtual company pack. Link to this site instead.</li><li>Sell the mods or put them behind a paywall.</li><li>Claim the work as your own.</li></ul></div>
+</div></section>
+
+<style>
+#community{background:var(--deep);color:#fff}
+#community .cards{display:grid;grid-template-columns:minmax(0,2fr) minmax(300px,1fr);gap:24px;margin-top:32px}
+.card{--body:color-mix(in srgb,#fff 9%,var(--deep));border-radius:12px;overflow:hidden;background:var(--body);display:flex;flex-direction:column}
+.card header{display:flex;align-items:center;gap:14px;min-height:80px;padding:14px 24px}
+.card .fill{flex:1;display:flex;flex-direction:column;gap:18px;padding:22px 24px 24px}
+.card .btn{justify-content:center;border:0;min-height:52px;margin-top:auto}
+#server header,#server .btn{background:#5865f2;color:#fff}
+#server .btn:hover{background:#fff;color:#111}
+#d-icon{width:52px;height:52px;border-radius:50%;background:var(--deep);display:grid;place-items:center;font-weight:900;font-size:21px;overflow:hidden;flex:none}
+#d-icon img{width:100%;height:100%}
+#counts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#counts span{padding:12px 16px 8px;border-radius:8px;background:color-mix(in srgb,#fff 9%,var(--body))}
+#counts b{display:block;font-size:28px;font-weight:900;line-height:1.15}
+#d-label{font-style:normal}
+#people{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+#people div{display:flex;align-items:center;gap:12px;overflow-wrap:anywhere}
+#people img{width:38px;height:38px;border-radius:50%;flex:none}
+#d-photo{flex:1;min-height:200px;border-radius:8px;background:url(enviro100ev.jpg) 70% 30%/cover}
+#kofi header{background:var(--main)}
+#k-photo{position:relative;height:120px;border-radius:8px;background:url(background1.jpg) 45% 40%/cover;margin-bottom:34px}
+#k-photo span{position:absolute;left:50%;bottom:-36px;margin-left:-40px;width:80px;height:80px;border-radius:50%;border:4px solid #fff;background:var(--main);display:grid;place-items:center;font-weight:900;font-size:28px;padding-top:4px}
+#k-frame{border:0;width:100%;height:640px;background:#f9f9f9;display:block}
+#yt{grid-column:1/-1;flex-direction:row;align-items:center;flex-wrap:wrap;gap:16px 24px;padding:32px;background:linear-gradient(90deg,var(--deep) 10%,color-mix(in srgb,var(--deep) 45%,transparent)),url(background1.jpg) 50% 55%/cover;border:2px solid color-mix(in srgb,#fff 14%,var(--deep))}
+#yt svg{flex:none}#yt div{flex:1 1 220px}
+#yt h3{font-size:clamp(24px,3vw,32px);font-weight:900}
+#yt .btn{background:#d90000;color:#fff;margin:0}#yt .btn:hover{background:#fff;color:#111}
+@media(max-width:800px){#community .cards{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){#people{grid-template-columns:1fr}#yt{padding:24px}#yt .btn{width:100%}}
+footer{background:var(--deep);color:color-mix(in srgb,#fff 78%,var(--deep));padding:24px max(5vw,16px) 32px;font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
+</style>
+<section class="band" id="community"><div class="in">
+<h2>Join the community</h2>
+<div class="cards">
+<article class="card" id="server"><header><div id="d-icon" aria-hidden="true"><img src="discord-icon.png" alt=""></div><h3 id="d-name">LF Studio's</h3></header>
+<div class="fill"><div id="counts"><span><b id="d-members">88</b>Members</span><span><b id="d-online">Jul 2025</b><i id="d-label">Established</i></span></div>
+<p style="font-weight:800">OMSI 2 development server and community hangout. Join for development previews and release news.</p>
+<div id="people" hidden></div><p id="more" hidden></p><div id="d-photo"></div>
+<a class="btn" href="https://discord.gg/cg643ypUGd">Join the Discord</a></div></article>
+<article class="card" id="kofi"><header><h3>Donate here</h3></header>
+<div class="fill" id="k-body"><div id="k-photo"><span aria-hidden="true">LF</span></div><h3>Support LF Studio's</h3><p>If you enjoy the mods, you can leave a one-off tip on Ko-fi. Every bit helps with the next project.</p>
+<a class="btn" href="https://ko-fi.com/xxlmjfxx">Tip on Ko-fi</a></div></article>
+<article class="card" id="yt"><svg width="72" height="72" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="36" fill="#d90000"/><path d="M28 22v28l24-14z" fill="#fff"/></svg><div><h3>Find my YouTube channel</h3><p>@LiamFelton-v9f</p></div><a class="btn" href="https://www.youtube.com/@LiamFelton-v9f">Watch on YouTube</a></article>
+</div></div></section>
+</main>
+<style>
+#progress{min-height:80vh}
+#progress .back{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:600}
+#progress h1{font-size:clamp(34px,5.4vw,60px);font-weight:900;line-height:1.05;letter-spacing:-.02em;margin:12px 0 14px}
+#progress .two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px 56px;margin-top:32px;align-items:start}
+#p-pic img{display:block;width:100%;border-radius:8px}
+#p-pic p{margin:18px 0 22px;max-width:60ch}
+#p-steps{list-style:none;margin:16px 0 0;padding:0}
+#p-steps li{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:4px 14px;padding:16px 0;border-top:2px solid color-mix(in srgb,var(--ink) 18%,var(--paper));align-items:center}
+#p-steps b{font-size:19px}
+#p-steps .st{font-weight:600;font-size:15px}
+#p-steps p,#p-steps .bar{grid-column:2/-1}
+#p-steps .bar{height:12px;border-radius:6px;background:var(--deep);overflow:hidden;margin-top:6px}
+#p-steps .bar i{display:block;height:100%;background:#fff}
+#others{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+@media(max-width:800px){#progress .two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main id="progress" class="band" hidden><div class="in">
+<a class="back" href="#projects"><svg width="18" height="18" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M14 3L6 11l8 8"/></svg>All projects</a>
+<h1 id="p-name" tabindex="-1" style="outline:none"></h1><p id="p-meta"></p>
+<div class="two"><div id="p-pic"></div><div><h2>Development progress</h2><ul id="p-steps"></ul></div></div>
+<h3 style="margin-top:56px">Other projects</h3><div id="others"></div>
+</div></main>
+<footer><div class="in"><span>© <span id="yr">2026</span> LF Studio's</span><span>A fan project, not affiliated with the makers of OMSI.</span></div></footer>
+
+<script>
+{
+/* ---------- EDIT YOUR CONTENT HERE ---------- */
+// Each project has its own progress page. To update one, edit its steps and its 'updated' date.
+// A step can have done:true, or percent:75, or a note. Add a download link when the mod is released.
+const projects=[
+ {slug:'transbus-enviro300',updated:'30 December 2026',steps:[
+   {name:'3D model',done:true},
+   {name:'Sounds and scripts',done:true},
+   {name:'Interior',note:'Being worked on now.'},
+   {name:'Testing in OMSI 2',note:'The bus is running in the game while the rest is finished.'}
+  ],
+  name:'TransBus Enviro300',about:'The early version of the full-size, low-floor single-decker, from its TransBus International days. It launched in 2001.',state:'In development',link:'',img:'transbus-enviro300.png',alt:'Front of the TransBus Enviro300 in OMSI, showing its headlights and TransBus badge',a:'#c4162f',b:'#ffd61f',sky:'#ffb27a',ground:'#6b2a3d'},
+ {slug:'alexander-dennis-enviro300',updated:'30 December 2026',steps:[
+   {name:'3D model',done:true},
+   {name:'Texturing',percent:75},
+   {name:'Sounds',note:'Being recorded and edited.'}
+  ],
+  name:'Alexander Dennis Enviro300',about:'The same single-decker after Alexander Dennis took over from TransBus. It stayed in production until 2015, when the Enviro200 MMC replaced it.',state:'In development',link:'',img:'enviro300.png',alt:'Work-in-progress 3D model of the Alexander Dennis Enviro300 body',a:'#f7f1e6',b:'#1688b8',sky:'#8fd3ea',ground:'#2f5d73'},
+ {slug:'enviro100ev',updated:'30 December 2026',steps:[
+   {name:'3D model',done:true},
+   {name:'Passenger interior',done:true},
+   {name:"Driver's cab",note:'Being worked on now.'},
+   {name:'Ticket machines and blinds',note:'Being added now.'},
+   {name:'Scripts and sounds',note:'Being worked on now.'}
+  ],
+  name:'Alexander Dennis Enviro100EV',about:'An 8.5-metre battery-electric midibus, small enough for narrow town streets, housing estates and rural routes.',state:'In development',link:'',img:'enviro100ev.jpg',pos:'top',alt:'Rear of the Enviro100EV at a foggy, rainy bus stop, showing U18 Bus Station',bus:'midi',a:'#5a2a86',b:'#ff7ab0',sky:'#f6b8cf',ground:'#3b1a55'}
+];
+// Background photos: put the files beside this page and list them, e.g. ['photo1.jpg','photo2.jpg']
+const heroPhotos=['background1.jpg','enviro100ev.jpg'];
+// Which part of each photo to keep in view on narrow screens
+const heroFocus=['46% 30%','72% 20%'];
+// Gallery: add as many pictures as you like, e.g. {img:'photo1.jpg',text:'Caption'}
+// If this list is empty the gallery and its menu link are hidden.
+const shots=[
+ {img:'gallery1.jpg',text:'Stagecoach X18 crossing the bridge'},
+ {img:'gallery2.jpg',text:'Stagecoach 16A to Castleton at stop 2'},
+ {img:'gallery3.jpg',text:'Route 201 to Herne Hill'},
+ {img:'gallery4.jpg',text:'PeakExplorer 74 to Epp Village at sunset'},
+ {img:'gallery5.jpg',text:'Go North East N14 to Eversham'},
+ {img:'gallery6.jpg',text:'Stagecoach to Park Springs at dusk'},
+ {img:'gallery7.jpg',text:'Stagecoach P5 in the rain'},
+ {img:'gallery8.jpg',text:'Plain white double-decker on route 6'},
+ {img:'gallery9.jpg',text:'Stagecoach single-decker at Totnes station'},
+ {img:'gallery10.jpg',text:'N3 night buses side by side'},
+ {img:'gallery11.jpg',text:'One Love bus on the N3 to Oxford Circus'},
+ {img:'gallery12.jpg',text:'Stagecoach 16A to Adstow'}
+];
+/* ---------- END OF CONTENT ---------- */
+const $=i=>document.getElementById(i);
+const pic=(p,h)=>`<svg viewBox="0 0 800 ${h}" role="img" aria-label="Drawing of a single-decker bus" style="--a:${p.a};--b:${p.b}"><rect width="800" height="${h}" fill="${p.sky}"/><circle cx="640" cy="${h*.24}" r="46" fill="${p.sun||'#fff'}" opacity=".85"/><path d="M0 ${h-90}V${h-210}l80-50 80 50v-30h110v60h130v-90h120v70h110l70-46 100 60V${h-90}z" fill="${p.ground}" opacity=".35"/><path d="M0 ${h-90}h800v90H0z" fill="${p.ground}"/><use href="#${p.bus||'bus'}" x="60" y="${h-352}" width="680" height="313"/></svg>`;
+$('list').innerHTML=projects.map(p=>`<article><a class="pic" href="#${p.slug}" tabindex="-1" aria-hidden="true">${p.img?`<img src="${p.img}" alt="${p.alt||p.name}" style="object-position:${p.pos||'center'}">`:pic(p,333)}</a><h3><a href="#${p.slug}">${p.name}</a></h3><p>${p.about}</p><span class="state">${p.state}</span>${p.link?`<a class="btn" href="${p.link}">Download</a>`:''}<a class="btn" href="#${p.slug}">View progress</a></article>`).join('');
+if(heroPhotos.length){
+ const box=$('photos'),btn=$('pause');box.hidden=false;document.querySelector('.scene').remove();
+ box.innerHTML=heroPhotos.map((u,i)=>`<img src="${u}" alt="" class="${i?'':'on'}" style="object-position:${heroFocus[i]||'center'}">`).join('');
+ const im=[...box.children];let i=0,run=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const label=()=>btn.textContent=run?'Pause photos':'Play photos';
+ btn.hidden=im.length<2;btn.onclick=()=>{run=!run;label()};label();
+ if(im.length>1)setInterval(()=>{if(run){im[i].classList.remove('on');i=(i+1)%im.length;im[i].classList.add('on')}},6000);
+}
+$('reel').innerHTML=shots.map(s=>`<figure><img src="${s.img}" alt="${s.text}" loading="lazy" style="object-fit:${s.fit||'cover'}"><figcaption>${s.text}</figcaption></figure>`).join('');
+$('gallery').hidden=!shots.length;document.querySelector('.top a[href="#gallery"]').hidden=!shots.length;
+const go=d=>$('reel').scrollBy({left:d*($('reel').firstElementChild.offsetWidth+16),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
+$('reel').addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();go(d)}});
+/* Live Discord and Ko-fi panels. These load on your own web address; elsewhere the plain cards above stay.
+   The list of people online also needs Server Settings > Engagement > Enable Server Widget in Discord. */
+fetch('https://discord.com/api/v10/invites/cg643ypUGd?with_counts=true').then(r=>r.ok?r.json():Promise.reject()).then(d=>{
+ const n=v=>Number(v).toLocaleString('en-GB'),g=d.guild||{},id=encodeURIComponent(g.id||''),online=d.approximate_presence_count||0;
+ if(g.name)$('d-name').textContent=g.name;
+ if(d.approximate_member_count>0){$('d-members').textContent=n(d.approximate_member_count);$('d-online').textContent=n(online);$('d-label').textContent='Online now'}
+ if(id&&g.icon){const i=new Image;i.alt='';i.onload=()=>$('d-icon').replaceChildren(i);i.src=`https://cdn.discordapp.com/icons/${id}/${encodeURIComponent(g.icon)}.png?size=128`}
+ const k=document.createElement('iframe');k.id='k-frame';k.title='Donate on Ko-fi';k.src='https://ko-fi.com/xxlmjfxx/?hidefeed=true&widget=true&embed=true';$('k-body').replaceWith(k);
+}).catch(()=>{});
+/* Who is online, from the server widget */
+fetch('https://discord.com/api/guilds/1391482837303165041/widget.json').then(r=>r.ok?r.json():null).then(w=>{
+  const m=(w&&w.members||[]).slice(0,12),online=w&&w.presence_count||0;if(!m.length)return;
+  $('people').replaceChildren(...m.map(p=>{const e=document.createElement('div'),i=new Image,t=document.createElement('span');i.alt='';i.src=p.avatar_url;t.textContent=p.username;e.append(i,t);return e}));
+  $('people').hidden=false;$('d-photo').hidden=true;
+  if(online>m.length){$('more').textContent=`+ ${(online-m.length).toLocaleString('en-GB')} more online`;$('more').hidden=false}
+}).catch(()=>{});
+/* Progress pages: each project opens at its own address, such as #enviro100ev */
+const tick='<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#fff"/><path d="M8 14.5l4 4 8-9" fill="none" stroke="#001e25" stroke-width="3"/></svg>',ring='<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12" fill="none" stroke="#fff" stroke-width="3" opacity=".45"/><path d="M14 2a12 12 0 0 1 12 12" fill="none" stroke="#fff" stroke-width="3"/></svg>';
+const route=()=>{
+ const h=location.hash.slice(1),p=projects.find(x=>x.slug===h),was=!$('progress').hidden;
+ $('site').hidden=!!p;$('progress').hidden=!p;
+ document.title=p?`${p.name} progress`:"LF Studio's";
+ if(!p){if(was)($(h)||$('home')).scrollIntoView({behavior:'instant'});return}
+ $('p-name').textContent=p.name;$('p-meta').textContent=`${p.state}. Last updated ${p.updated}.`;
+ $('p-pic').innerHTML=`<img src="${p.img}" alt="${p.alt||p.name}"><p>${p.about}</p>${p.link?`<a class="btn" href="${p.link}">Download</a>`:'<a class="btn" href="https://discord.gg/cg643ypUGd">See previews on Discord</a>'}`;
+ $('p-steps').innerHTML=p.steps.map(t=>`<li>${t.done?tick:ring}<b>${t.name}</b><span class="st">${t.done?'Done':t.percent?t.percent+'% complete':'In progress'}</span>${t.percent&&!t.done?`<div class="bar"><i style="width:${t.percent}%"></i></div>`:''}${t.note?`<p>${t.note}</p>`:''}</li>`).join('');
+ $('others').innerHTML=projects.filter(x=>x!==p).map(x=>`<a class="btn" href="#${x.slug}">${x.name}</a>`).join('');
+ scrollTo({top:0,behavior:'instant'});$('p-name').focus({preventScroll:true});
+};
+addEventListener('hashchange',route);route();
+$('yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
