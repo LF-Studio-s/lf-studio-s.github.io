@@ -217,13 +217,14 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betwee
 #p-steps p,#p-steps .bar{grid-column:2/-1}
 #p-steps .bar{height:12px;border-radius:6px;background:var(--deep);overflow:hidden;margin-top:6px}
 #p-steps .bar i{display:block;height:100%;background:#fff}
+#p-news article{margin-top:28px}#p-news img{display:block;width:100%;height:auto;border-radius:8px}#p-news p{margin-top:14px;max-width:70ch}
 #others{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
 @media(max-width:800px){#progress .two{grid-template-columns:minmax(0,1fr)}}
 </style>
 <main id="progress" class="band" hidden><div class="in">
 <a class="back" href="#projects"><svg width="18" height="18" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M14 3L6 11l8 8"/></svg>All projects</a>
 <h1 id="p-name" tabindex="-1" style="outline:none"></h1><p id="p-meta"></p>
-<div class="two"><div id="p-pic"></div><div><h2>Development progress</h2><ul id="p-steps"></ul></div></div>
+<div class="two"><div><div id="p-pic"></div><div id="p-news"></div></div><div><h2>Development progress</h2><ul id="p-steps"></ul></div></div>
 <h3 style="margin-top:56px">Other projects</h3><div id="others"></div>
 </div></main>
 <footer><div class="in"><span>© <span id="yr">2026</span> LF Studio's</span><span>A fan project, not affiliated with the makers of OMSI.</span></div></footer>
@@ -232,6 +233,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betwee
 {
 /* ---------- EDIT YOUR CONTENT HERE ---------- */
 // Each project has its own progress page. To update one, edit its steps and its 'updated' date.
+// Add pictures and news to a page with updates:[{date:'',text:'',img:'photo.jpg'}], newest first.
 // A step can have done:true, or percent:75, or a note. Add a download link when the mod is released.
 const projects=[
  {slug:'transbus-enviro300',updated:'30 December 2026',steps:[
@@ -253,6 +255,9 @@ const projects=[
    {name:"Driver's cab",note:'Being worked on now.'},
    {name:'Ticket machines and blinds',note:'Being added now.'},
    {name:'Scripts and sounds',note:'Being worked on now.'}
+  ],
+  updates:[
+   {date:'30 December 2026',text:"The driver's cab is taking shape, with the steering wheel, switches and digital dashboard in place.",img:'enviro100ev-cab.jpg',alt:"Two views of the Enviro100EV driver's cab: the steering wheel and switches, and a close-up of the digital dashboard"}
   ],
   name:'Alexander Dennis Enviro100EV',about:'An 8.5-metre battery-electric midibus, small enough for narrow town streets, housing estates and rural routes.',state:'In development',link:'',img:'enviro100ev.jpg',pos:'top',alt:'Rear of the Enviro100EV at a foggy, rainy bus stop, showing U18 Bus Station',bus:'midi',a:'#5a2a86',b:'#ff7ab0',sky:'#f6b8cf',ground:'#3b1a55'}
 ];
@@ -319,6 +324,7 @@ const route=()=>{
  $('p-name').textContent=p.name;$('p-meta').textContent=`${p.state}. Last updated ${p.updated}.`;
  $('p-pic').innerHTML=`<img src="${p.img}" alt="${p.alt||p.name}"><p>${p.about}</p>${p.link?`<a class="btn" href="${p.link}">Download</a>`:'<a class="btn" href="https://discord.gg/cg643ypUGd">See previews on Discord</a>'}`;
  $('p-steps').innerHTML=p.steps.map(t=>`<li>${t.done?tick:ring}<b>${t.name}</b><span class="st">${t.done?'Done':t.percent?t.percent+'% complete':'In progress'}</span>${t.percent&&!t.done?`<div class="bar"><i style="width:${t.percent}%"></i></div>`:''}${t.note?`<p>${t.note}</p>`:''}</li>`).join('');
+ $('p-news').innerHTML=p.updates?p.updates.map(u=>`<article>${u.img?`<a href="${u.img}"><img src="${u.img}" alt="${u.alt||''}"></a>`:''}<p><b>${u.date}.</b> ${u.text}</p></article>`).join(''):'';
  $('others').innerHTML=projects.filter(x=>x!==p).map(x=>`<a class="btn" href="#${x.slug}">${x.name}</a>`).join('');
  scrollTo({top:0,behavior:'instant'});$('p-name').focus({preventScroll:true});
 };
