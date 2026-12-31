@@ -249,12 +249,12 @@ const projects=[
    {name:'Sounds',note:'Being recorded and edited.'}
   ],
   name:'Alexander Dennis Enviro300',about:'The same single-decker after Alexander Dennis took over from TransBus. It stayed in production until 2015, when the Enviro200 MMC replaced it.',state:'In development',link:'',img:'enviro300.png',alt:'Work-in-progress 3D model of the Alexander Dennis Enviro300 body',a:'#f7f1e6',b:'#1688b8',sky:'#8fd3ea',ground:'#2f5d73'},
- {slug:'enviro100ev',updated:'30 December 2026',steps:[
+ {slug:'enviro100ev',updated:'31 December 2026',steps:[
    {name:'3D model',done:true},
    {name:'Passenger interior',done:true},
-   {name:"Driver's cab",note:'Being worked on now.'},
-   {name:'Ticket machines and blinds',note:'Being added now.'},
-   {name:'Scripts and sounds',note:'Being worked on now.'}
+   {name:"Driver's cab",percent:75},
+   {name:'Ticket machines and blinds',done:true,note:"Added EJVibes' DG4 and new blinds."},
+   {name:'Sounds and scripts',done:true}
   ],
   updates:[
    {date:'30 December 2026',text:"The driver's cab is taking shape, with the steering wheel, switches and digital dashboard in place.",img:'enviro100ev-cab.jpg',alt:"Two views of the Enviro100EV driver's cab: the steering wheel and switches, and a close-up of the digital dashboard"}
@@ -323,7 +323,7 @@ const route=()=>{
  if(!p){if(was)($(h)||$('home')).scrollIntoView({behavior:'instant'});return}
  $('p-name').textContent=p.name;$('p-meta').textContent=`${p.state}. Last updated ${p.updated}.`;
  $('p-pic').innerHTML=`<img src="${p.img}" alt="${p.alt||p.name}"><p>${p.about}</p>${p.link?`<a class="btn" href="${p.link}">Download</a>`:'<a class="btn" href="https://discord.gg/cg643ypUGd">See previews on Discord</a>'}`;
- $('p-steps').innerHTML=p.steps.map(t=>`<li>${t.done?tick:ring}<b>${t.name}</b><span class="st">${t.done?'Done':t.percent?t.percent+'% complete':'In progress'}</span>${t.percent&&!t.done?`<div class="bar"><i style="width:${t.percent}%"></i></div>`:''}${t.note?`<p>${t.note}</p>`:''}</li>`).join('');
+ $('p-steps').innerHTML=p.steps.map(t=>`<li>${t.done?tick:ring}<b>${t.name}</b><span class="st">${t.done?'Completed':t.percent?t.percent+'% complete':'In progress'}</span>${t.percent&&!t.done?`<div class="bar"><i style="width:${t.percent}%"></i></div>`:''}${t.note?`<p>${t.note}</p>`:''}</li>`).join('');
  $('p-news').innerHTML=p.updates?p.updates.map(u=>`<article>${u.img?`<a href="${u.img}"><img src="${u.img}" alt="${u.alt||''}"></a>`:''}<p><b>${u.date}.</b> ${u.text}</p></article>`).join(''):'';
  $('others').innerHTML=projects.filter(x=>x!==p).map(x=>`<a class="btn" href="#${x.slug}">${x.name}</a>`).join('');
  scrollTo({top:0,behavior:'instant'});$('p-name').focus({preventScroll:true});
